@@ -1,0 +1,9 @@
+{
+  "name": "Sehatia — Pelacak Kalori & Nutrisi AI",
+  "short_name": "Sehatia",
+  "description": "Catat makanan lewat teks, foto, atau voice note dengan analisis kalori AI standar Indonesia.",
+  "start_url": "/dashboard",
+  "display": "standalone",
+  "background_color": "#F5F5F7",
+  "theme_color": "#059669"
+}

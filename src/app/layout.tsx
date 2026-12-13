@@ -2,9 +2,15 @@ import type { Metadata } from "next";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "Sehatia — Pelacak Kalori & Nutrisi Cerdas via WhatsApp",
+  title: "Sehatia — Pelacak Kalori & Nutrisi Cerdas",
   description:
-    "Foto makananmu di WhatsApp, AI Sehatia langsung menghitung kalori, protein, karbohidrat, dan lemak dengan standar masakan Indonesia.",
+    "Kirim teks, foto makanan, atau voice note — AI Sehatia langsung menghitung kalori, protein, karbohidrat, dan lemak dengan standar masakan Indonesia.",
+  manifest: "/manifest.json",
+  appleWebApp: {
+    capable: true,
+    statusBarStyle: "default",
+    title: "Sehatia",
+  },
 };
 
 export default function RootLayout({

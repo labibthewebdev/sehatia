@@ -81,6 +81,8 @@ export async function analyzeMealWithGemini(params: {
   text?: string;
   imageBase64?: string;
   imageMimeType?: string;
+  audioBase64?: string;
+  audioMimeType?: string;
   lastMealLog?: FoodLog | null;
 }): Promise<GeminiMealAnalysis> {
   const ai = getGeminiClient();
@@ -89,12 +91,18 @@ export async function analyzeMealWithGemini(params: {
     ? `Log makanan terakhir user hari ini: "${params.lastMealLog.meal_summary}" (${params.lastMealLog.total_calories} kkal, rincian: ${JSON.stringify(params.lastMealLog.items)}). Jika pesan user saat ini adalah koreksi atas log tersebut (contoh: "nasinya setengah aja", "ayamnya dada tanpa kulit", "es tehnya tawar"), set is_revision_of_last_log = true dan hitung ulang seluruh komponennya.`
     : `Tidak ada log makanan sebelumnya hari ini, maka is_revision_of_last_log = false.`;
 
+  const inputDescription =
+    params.text ||
+    (params.audioBase64
+      ? "(Rekaman suara / voice note makanan pengguna)"
+      : "(Foto makanan tanpa teks)");
+
   const prompt = `Kamu adalah ahli gizi Indonesia (standar TKPI Kemenkes RI) untuk aplikasi Sehatia.
-Tugas: Analisis makanan/minuman dari foto dan/atau teks pengguna: "${params.text || "(Foto makanan tanpa teks)"}".
+Tugas: Analisis makanan/minuman dari foto, rekaman suara (voice note), dan/atau teks pengguna: "${inputDescription}".
 ${lastLogContext}
 
 Aturan:
-1. Jika input sama sekali bukan makanan/minuman dan bukan koreksi log terakhir (misal sapaan "halo", "tes", "makasih"), set is_food_or_drink = false dan isi short_feedback_id dengan balasan ramah yang mengarahkan user mengirim foto atau nama makanan.
+1. Jika input sama sekali bukan makanan/minuman dan bukan koreksi log terakhir (misal sapaan "halo", "tes", "makasih"), set is_food_or_drink = false dan isi short_feedback_id dengan balasan ramah yang mengarahkan user mengirim foto, voice note, atau nama makanan.
 2. Pecah setiap komponen hidangan (misal nasi putih, ayam goreng, sambal, es teh manis) beserta estimasi gram/porsinya.
 3. Hitung kalori (kkal), protein (g), karbohidrat (g), lemak (g), dan gula (g) secara realistis sesuai porsi Indonesia.
 4. Tulis short_feedback_id (maksimal 1-2 kalimat) berisi insight gizi singkat yang suportif dalam Bahasa Indonesia.`;
@@ -105,6 +113,14 @@ Aturan:
       inlineData: {
         data: params.imageBase64,
         mimeType: params.imageMimeType,
+      },
+    });
+  }
+  if (params.audioBase64 && params.audioMimeType) {
+    parts.push({
+      inlineData: {
+        data: params.audioBase64,
+        mimeType: params.audioMimeType,
       },
     });
   }

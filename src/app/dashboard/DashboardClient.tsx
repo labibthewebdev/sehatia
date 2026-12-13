@@ -10,6 +10,7 @@ import {
   Trash2,
 } from "lucide-react";
 import { FoodLog, UserProfile } from "@/types/sehatia";
+import MealComposer from "./MealComposer";
 
 interface Props {
   user: UserProfile;
@@ -69,6 +70,15 @@ export default function DashboardClient({
     new Date(user.trial_ends_at) < new Date()
       ? "free"
       : user.plan_tier;
+
+  function handleMealLogged(savedLog: FoodLog, isRevision: boolean) {
+    setLogs((prev) => {
+      if (isRevision) {
+        return prev.map((item) => (item.id === savedLog.id ? savedLog : item));
+      }
+      return [savedLog, ...prev];
+    });
+  }
 
   async function handleDeleteLog(id: string) {
     setDeletingId(id);
@@ -162,6 +172,9 @@ export default function DashboardClient({
             </a>
           )}
         </div>
+
+        {/* Catat Makanan (Teks, Foto & Voice Note) */}
+        <MealComposer onMealLogged={handleMealLogged} />
 
         {/* Kartu Ringkasan Kalori & Makro */}
         <div className="grid gap-5 md:grid-cols-12">
