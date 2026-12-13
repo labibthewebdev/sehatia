@@ -12,10 +12,11 @@ import {
 } from "lucide-react";
 
 export default function LandingPage() {
-  const waNumber = process.env.NEXT_PUBLIC_WA_BOT_NUMBER || "6285720276493";
-  const waStartLink = `https://wa.me/${waNumber}?text=${encodeURIComponent(
-    "Halo Sehatia, saya mau mulai hitung kalori harian!"
-  )}`;
+  const tgUsername = (
+    process.env.NEXT_PUBLIC_TELEGRAM_BOT_USERNAME || ""
+  ).replace(/^@/, "");
+  const tgStartLink = tgUsername ? `https://t.me/${tgUsername}` : "/login";
+  const isTgExternal = Boolean(tgUsername);
 
   return (
     <div className="min-h-screen bg-[#F5F5F7] text-[#1D1D1F]">
@@ -50,14 +51,23 @@ export default function LandingPage() {
             >
               Masuk Dashboard
             </Link>
-            <a
-              href={waStartLink}
-              target="_blank"
-              rel="noreferrer"
-              className="rounded-full bg-[#1D1D1F] px-4 py-1.5 text-xs font-medium text-white transition hover:bg-black/80"
-            >
-              Coba Gratis
-            </a>
+            {isTgExternal ? (
+              <a
+                href={tgStartLink}
+                target="_blank"
+                rel="noreferrer"
+                className="rounded-full bg-[#1D1D1F] px-4 py-1.5 text-xs font-medium text-white transition hover:bg-black/80"
+              >
+                Coba Gratis
+              </a>
+            ) : (
+              <Link
+                href="/login"
+                className="rounded-full bg-[#1D1D1F] px-4 py-1.5 text-xs font-medium text-white transition hover:bg-black/80"
+              >
+                Coba Gratis
+              </Link>
+            )}
           </div>
         </div>
       </header>
@@ -109,28 +119,47 @@ export default function LandingPage() {
               </h1>
 
               <p className="mx-auto mt-6 max-w-xl text-base leading-relaxed text-zinc-100 drop-shadow-[0_1px_10px_rgba(0,0,0,0.65)] sm:text-lg">
-                Tanpa ribet timbang makanan atau instal aplikasi berat. Foto menu
-                harianmu ke WhatsApp Sehatia—kalori, protein, dan progres dietmu
-                langsung tersaji rapi.
+                Tanpa ribet timbang makanan atau instal aplikasi berat. Kirim
+                teks, foto, atau voice note lewat Telegram & Web Sehatia—kalori,
+                protein, dan progres dietmu langsung tersaji rapi.
               </p>
 
               <div className="mt-9 flex flex-col items-center justify-center gap-3 sm:flex-row">
-                <a
-                  href={waStartLink}
-                  target="_blank"
-                  rel="noreferrer"
-                  className="inline-flex w-full items-center justify-center gap-2 rounded-full bg-emerald-500 px-7 py-3.5 text-sm font-semibold text-slate-950 shadow-[0_10px_24px_rgba(16,185,129,0.35)] transition hover:bg-emerald-400 sm:w-auto"
-                >
-                  <MessageCircle className="h-4 w-4" />
-                  Mulai Trial Gratis di WhatsApp
-                </a>
+                {isTgExternal ? (
+                  <a
+                    href={tgStartLink}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="inline-flex w-full items-center justify-center gap-2 rounded-full bg-emerald-500 px-7 py-3.5 text-sm font-semibold text-slate-950 shadow-[0_10px_24px_rgba(16,185,129,0.35)] transition hover:bg-emerald-400 sm:w-auto"
+                  >
+                    <MessageCircle className="h-4 w-4" />
+                    Mulai Gratis di Telegram
+                  </a>
+                ) : (
+                  <Link
+                    href="/login"
+                    className="inline-flex w-full items-center justify-center gap-2 rounded-full bg-emerald-500 px-7 py-3.5 text-sm font-semibold text-slate-950 shadow-[0_10px_24px_rgba(16,185,129,0.35)] transition hover:bg-emerald-400 sm:w-auto"
+                  >
+                    <MessageCircle className="h-4 w-4" />
+                    Mulai Gratis di Web App
+                  </Link>
+                )}
                 <Link
                   href="/login"
                   className="inline-flex w-full items-center justify-center gap-1.5 rounded-full border border-white/20 bg-white/95 px-7 py-3.5 text-sm font-medium text-[#1D1D1F] shadow-sm backdrop-blur transition hover:bg-white sm:w-auto"
                 >
-                  Lihat Web Dashboard
+                  Buka Web Dashboard
                   <ArrowRight className="h-4 w-4 text-[#6E6E73]" />
                 </Link>
+              </div>
+
+              <div className="mt-4 flex justify-center">
+                <span className="inline-flex items-center gap-1.5 rounded-full border border-white/15 bg-black/50 px-3.5 py-1 text-[11px] font-medium text-zinc-300 backdrop-blur-md">
+                  WhatsApp Bot
+                  <span className="rounded-full bg-white/15 px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wide text-emerald-300">
+                    Soon
+                  </span>
+                </span>
               </div>
 
               <div className="mt-8 flex flex-wrap items-center justify-center gap-2.5 text-[11px] font-medium text-zinc-100">
@@ -463,11 +492,11 @@ export default function LandingPage() {
                   <Camera className="h-5 w-5" />
                 </div>
                 <h3 className="text-lg font-semibold tracking-tight text-white">
-                  1. Kirim Foto ke WhatsApp
+                  1. Kirim Foto, Teks, atau VN
                 </h3>
                 <p className="mt-2 text-sm leading-relaxed text-zinc-300">
-                  Foto makananmu sebelum makan atau ketik singkat menunya langsung
-                  di chat WhatsApp Sehatia.
+                  Foto makananmu, ketik singkat, atau kirim voice note langsung
+                  di Bot Telegram & Web Sehatia.
                 </p>
               </div>
 
@@ -518,11 +547,11 @@ export default function LandingPage() {
                   <ul className="mt-6 space-y-3 text-sm text-[#6E6E73]">
                     <li className="flex items-center gap-2.5">
                       <Check className="h-4 w-4 text-emerald-600" />
-                      Hingga 15x analisis foto & teks makanan setiap hari
+                      Hingga 15x analisis foto, voice note & teks setiap hari
                     </li>
                     <li className="flex items-center gap-2.5">
                       <Check className="h-4 w-4 text-emerald-600" />
-                      Koreksi porsi otomatis lewat balasan chat WhatsApp
+                      Koreksi porsi otomatis lewat chat Telegram & Web
                     </li>
                     <li className="flex items-center gap-2.5">
                       <Check className="h-4 w-4 text-emerald-600" />
@@ -542,14 +571,23 @@ export default function LandingPage() {
                   <p className="mt-1.5 text-[11px] font-medium text-emerald-700">
                     Gratis Trial 3 Hari saat pertama chat
                   </p>
-                  <a
-                    href={waStartLink}
-                    target="_blank"
-                    rel="noreferrer"
-                    className="mt-5 block w-full rounded-full bg-[#1D1D1F] py-3.5 text-xs font-semibold text-white transition hover:bg-black/80"
-                  >
-                    Coba Gratis di WhatsApp
-                  </a>
+                  {isTgExternal ? (
+                    <a
+                      href={tgStartLink}
+                      target="_blank"
+                      rel="noreferrer"
+                      className="mt-5 block w-full rounded-full bg-[#1D1D1F] py-3.5 text-xs font-semibold text-white transition hover:bg-black/80"
+                    >
+                      Coba Gratis di Telegram
+                    </a>
+                  ) : (
+                    <Link
+                      href="/login"
+                      className="mt-5 block w-full rounded-full bg-[#1D1D1F] py-3.5 text-xs font-semibold text-white transition hover:bg-black/80"
+                    >
+                      Coba Gratis Sekarang
+                    </Link>
+                  )}
                 </div>
               </div>
             </div>

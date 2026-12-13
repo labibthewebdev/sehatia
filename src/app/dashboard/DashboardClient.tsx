@@ -33,10 +33,11 @@ export default function DashboardClient({
     process.env.NEXT_PUBLIC_WA_BOT_NUMBER || "6285720276493";
   const adminNumber =
     process.env.NEXT_PUBLIC_ADMIN_WA_NUMBER || botNumber;
+  const tgUsername = (
+    process.env.NEXT_PUBLIC_TELEGRAM_BOT_USERNAME || ""
+  ).replace(/^@/, "");
 
-  const waChatLink = `https://wa.me/${botNumber}?text=${encodeURIComponent(
-    "Halo Sehatia, saya mau catat makan hari ini"
-  )}`;
+  const tgChatLink = tgUsername ? `https://t.me/${tgUsername}` : null;
   const waUpgradeLink = `https://wa.me/${adminNumber}?text=${encodeURIComponent(
     `Halo Admin Sehatia, saya mau upgrade ke Sehatia Pro untuk nomor ${user.phone_number}`
   )}`;
@@ -127,16 +128,24 @@ export default function DashboardClient({
             </span>
           </div>
 
-          <div className="flex items-center gap-3">
-            <a
-              href={waChatLink}
-              target="_blank"
-              rel="noreferrer"
-              className="inline-flex items-center gap-1.5 rounded-full bg-emerald-600 px-3.5 py-1.5 text-xs font-semibold text-white transition hover:bg-emerald-700"
-            >
-              <MessageCircle className="h-3.5 w-3.5" />
-              Catat via WA
-            </a>
+          <div className="flex items-center gap-2.5">
+            {tgChatLink && (
+              <a
+                href={tgChatLink}
+                target="_blank"
+                rel="noreferrer"
+                className="inline-flex items-center gap-1.5 rounded-full bg-emerald-600 px-3.5 py-1.5 text-xs font-semibold text-white transition hover:bg-emerald-700"
+              >
+                <MessageCircle className="h-3.5 w-3.5" />
+                Bot Telegram
+              </a>
+            )}
+            <span className="hidden items-center gap-1 rounded-full border border-black/10 bg-[#F5F5F7] px-3 py-1.5 text-[11px] font-medium text-[#6E6E73] sm:inline-flex">
+              WA
+              <span className="rounded-full bg-black/5 px-1.5 py-0.5 text-[9px] font-semibold uppercase">
+                Soon
+              </span>
+            </span>
             <button
               onClick={handleLogout}
               className="inline-flex items-center gap-1 rounded-full border border-black/10 bg-white px-3 py-1.5 text-xs font-medium text-[#6E6E73] transition hover:text-[#1D1D1F]"
@@ -153,7 +162,9 @@ export default function DashboardClient({
         <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
           <div>
             <p className="text-xs font-medium text-[#6E6E73]">
-              Nomor Terhubung: +{user.phone_number}
+              {user.phone_number.startsWith("tg:")
+                ? `Telegram Terhubung: ${user.name || user.phone_number.replace("tg:", "ID ")}`
+                : `Nomor Terhubung: +${user.phone_number}`}
             </p>
             <h1 className="mt-1 text-2xl font-semibold tracking-tight sm:text-3xl">
               Ringkasan Nutrisi Hari Ini
@@ -294,8 +305,8 @@ export default function DashboardClient({
                 Belum ada makanan tercatat hari ini.
               </p>
               <p className="mt-1 text-xs text-[#6E6E73]">
-                Kirim foto atau nama makanan ke bot WhatsApp Sehatia untuk mulai
-                mencatat.
+                Kirim teks, foto, atau voice note di atas (atau lewat Bot
+                Telegram Sehatia) untuk mulai mencatat.
               </p>
             </div>
           ) : (

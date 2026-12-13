@@ -51,3 +51,29 @@ export async function clearSessionCookie() {
   const cookieStore = await cookies();
   cookieStore.delete(COOKIE_NAME);
 }
+
+export async function createTelegramLoginToken(
+  payload: SessionPayload
+): Promise<string> {
+  return new SignJWT({ ...payload, purpose: "telegram_magic_login" })
+    .setProtectedHeader({ alg: "HS256" })
+    .setIssuedAt()
+    .setExpirationTime("15m")
+    .sign(getSecret());
+}
+
+export async function verifyTelegramLoginToken(
+  token: string
+): Promise<SessionPayload | null> {
+  try {
+    const { payload } = await jwtVerify(token, getSecret());
+    if (payload.purpose !== "telegram_magic_login") return null;
+    if (!payload.userId || !payload.phoneNumber) return null;
+    return {
+      userId: payload.userId as string,
+      phoneNumber: payload.phoneNumber as string,
+    };
+  } catch {
+    return null;
+  }
+}
