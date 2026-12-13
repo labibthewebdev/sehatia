@@ -1,6 +1,8 @@
 import { GoogleGenAI, Type } from "@google/genai";
 import { FoodLog, GeminiMealAnalysis, GoalType } from "@/types/sehatia";
 
+const GEMINI_MODEL = process.env.GEMINI_MODEL || "gemini-3.5-flash-lite";
+
 function getGeminiClient() {
   return new GoogleGenAI({ apiKey: process.env.GEMINI_API_KEY! });
 }
@@ -23,7 +25,7 @@ export async function parseOnboardingReply(
   const ai = getGeminiClient();
 
   const response = await ai.models.generateContent({
-    model: "gemini-2.5-flash",
+    model: GEMINI_MODEL,
     contents: [
       {
         role: "user",
@@ -108,7 +110,7 @@ Aturan:
   }
 
   const response = await ai.models.generateContent({
-    model: "gemini-2.5-flash",
+    model: GEMINI_MODEL,
     contents: [{ role: "user", parts }],
     config: {
       responseMimeType: "application/json",
