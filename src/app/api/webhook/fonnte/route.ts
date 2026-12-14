@@ -16,12 +16,9 @@ import { FoodLog, UserProfile } from "@/types/sehatia";
 
 export async function GET() {
   return NextResponse.json({
-    ok: true,
-    service: "Sehatia Fonnte Webhook",
-    hasFonnteToken: Boolean(process.env.FONNTE_TOKEN),
-    hasGeminiKey: Boolean(process.env.GEMINI_API_KEY),
-    hasSupabaseUrl: Boolean(process.env.NEXT_PUBLIC_SUPABASE_URL),
-    hasSupabaseServiceKey: Boolean(process.env.SUPABASE_SERVICE_ROLE_KEY),
+    ok: false,
+    service: "Sehatia Fonnte Webhook (Disabled)",
+    disabled: true,
   });
 }
 
@@ -38,7 +35,15 @@ function extractField(body: Record<string, unknown>, keys: string[]): string {
   return "";
 }
 
-export async function POST(req: NextRequest) {
+export async function POST() {
+  return NextResponse.json({
+    status: "disabled",
+    reason: "WhatsApp integration has been disconnected",
+  });
+}
+
+// Legacy handler preserved below only for reference if re-enabled later
+async function _legacyPost(req: NextRequest) {
   try {
     const supabaseAdmin = getSupabaseAdmin();
     const contentType = req.headers.get("content-type") || "";
@@ -125,10 +130,7 @@ export async function POST(req: NextRequest) {
 
     const appUrl =
       process.env.NEXT_PUBLIC_APP_URL || "https://sehatia-blush.vercel.app";
-    const adminWa =
-      process.env.NEXT_PUBLIC_ADMIN_WA_NUMBER ||
-      process.env.NEXT_PUBLIC_WA_BOT_NUMBER ||
-      "6285720276493";
+    const adminWa = process.env.NEXT_PUBLIC_ADMIN_WA_NUMBER || "";
 
     if (!messageText && !mediaUrl) {
       return NextResponse.json({ status: "empty_message" });

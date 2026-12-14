@@ -80,10 +80,7 @@ export async function POST(req: NextRequest) {
     const supabaseAdmin = getSupabaseAdmin();
     const appUrl =
       process.env.NEXT_PUBLIC_APP_URL || "https://sehatia-blush.vercel.app";
-    const adminWa =
-      process.env.NEXT_PUBLIC_ADMIN_WA_NUMBER ||
-      process.env.NEXT_PUBLIC_WA_BOT_NUMBER ||
-      "6285720276493";
+    const adminWa = process.env.NEXT_PUBLIC_ADMIN_WA_NUMBER || "";
 
     await sendTelegramChatAction(chatId, "typing");
 

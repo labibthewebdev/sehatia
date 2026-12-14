@@ -29,10 +29,8 @@ export default function DashboardClient({
   const [logs, setLogs] = useState<FoodLog[]>(initialLogs);
   const [deletingId, setDeletingId] = useState<string | null>(null);
 
-  const botNumber =
-    process.env.NEXT_PUBLIC_WA_BOT_NUMBER || "6285720276493";
-  const adminNumber =
-    process.env.NEXT_PUBLIC_ADMIN_WA_NUMBER || botNumber;
+  const botNumber = process.env.NEXT_PUBLIC_WA_BOT_NUMBER || "";
+  const adminNumber = process.env.NEXT_PUBLIC_ADMIN_WA_NUMBER || "";
   const tgUsername = (
     process.env.NEXT_PUBLIC_TELEGRAM_BOT_USERNAME || ""
   ).replace(/^@/, "");
