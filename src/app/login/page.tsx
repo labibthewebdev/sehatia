@@ -3,7 +3,13 @@
 import { useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { ArrowLeft, Loader2, MessageCircle, ShieldCheck } from "lucide-react";
+import {
+  ArrowLeft,
+  Loader2,
+  MessageCircle,
+  ShieldCheck,
+  Sparkles,
+} from "lucide-react";
 
 export default function LoginPage() {
   const router = useRouter();
@@ -80,32 +86,51 @@ export default function LoginPage() {
 
       <div className="mx-auto w-full max-w-md rounded-[32px] border border-black/[0.06] bg-white p-8 shadow-[0_12px_40px_rgba(0,0,0,0.05)] sm:p-10">
         <div className="mb-6 flex items-center gap-2.5">
-          <div className="flex h-8 w-8 items-center justify-center rounded-full bg-gradient-to-tr from-emerald-600 to-teal-400 text-xs font-bold text-white">
-            S
+          <div className="flex h-8 w-8 items-center justify-center rounded-full bg-[#1D1D1F] text-xs font-bold text-white">
+            B
           </div>
-          <span className="text-lg font-semibold tracking-tight">Sehatia</span>
+          <span className="text-lg font-semibold tracking-tight">Beresin</span>
         </div>
 
         <h1 className="text-2xl font-semibold tracking-tight">
-          {step === "phone" ? "Masuk ke Dashboard" : "Masukkan Kode OTP"}
+          Masuk ke Dashboard Usaha
         </h1>
         <p className="mt-2 text-sm leading-relaxed text-[#6E6E73]">
-          {step === "phone"
-            ? "Tanpa kata sandi. Kami akan mengirimkan kode 6 digit langsung ke WhatsApp Anda."
-            : `Kode 6 digit telah dikirim ke WhatsApp ${normalizedPhone}.`}
+          Coba langsung simulasi AI CS 24 Jam & Rekap Foto Nota dalam 1 klik,
+          atau masuk dengan akun terdaftar.
         </p>
 
+        {/* 1-Klik Demo Instan */}
+        <a
+          href="/api/auth/demo"
+          className="mt-6 flex w-full items-center justify-center gap-2 rounded-full bg-emerald-600 py-3.5 text-xs font-semibold text-white shadow-sm transition hover:bg-emerald-700"
+        >
+          <Sparkles className="h-4 w-4" />
+          Masuk Mode Demo Instan (1 Klik)
+        </a>
+
+        <div className="my-6 flex items-center gap-3">
+          <div className="h-px flex-1 bg-black/[0.08]" />
+          <span className="text-[11px] font-medium text-[#6E6E73]">
+            atau masuk via OTP
+          </span>
+          <div className="h-px flex-1 bg-black/[0.08]" />
+        </div>
+
         {error && (
-          <div className="mt-4 rounded-2xl border border-red-200 bg-red-50 px-4 py-3 text-xs text-red-700">
+          <div className="mb-4 rounded-2xl border border-red-200 bg-red-50 px-4 py-3 text-xs text-red-700">
             {error}
           </div>
         )}
 
         {step === "phone" ? (
-          <form onSubmit={handleRequestOtp} className="mt-6 space-y-4">
+          <form onSubmit={handleRequestOtp} className="space-y-4">
             <div>
-              <label className="mb-1.5 block text-xs font-medium text-[#6E6E73]">
-                Nomor WhatsApp
+              <label className="mb-1.5 flex items-center justify-between text-xs font-medium text-[#6E6E73]">
+                <span>Nomor WhatsApp</span>
+                <span className="rounded-full bg-black/5 px-2 py-0.5 text-[10px] font-semibold uppercase">
+                  Soon
+                </span>
               </label>
               <input
                 type="tel"
@@ -127,14 +152,14 @@ export default function LoginPage() {
               ) : (
                 <MessageCircle className="h-4 w-4" />
               )}
-              Kirim Kode OTP ke WhatsApp
+              Kirim Kode OTP
             </button>
           </form>
         ) : (
-          <form onSubmit={handleVerifyOtp} className="mt-6 space-y-4">
+          <form onSubmit={handleVerifyOtp} className="space-y-4">
             <div>
               <label className="mb-1.5 block text-xs font-medium text-[#6E6E73]">
-                Kode OTP (6 Digit)
+                Kode OTP (6 Digit) untuk {normalizedPhone}
               </label>
               <input
                 type="text"
@@ -170,14 +195,14 @@ export default function LoginPage() {
               }}
               className="w-full text-center text-xs font-medium text-[#6E6E73] hover:text-[#1D1D1F]"
             >
-              Ganti nomor WhatsApp
+              Ganti nomor
             </button>
           </form>
         )}
       </div>
 
       <p className="text-center text-[11px] text-[#6E6E73]">
-        Sehatia AI Nutritionist • Terhubung otomatis dengan bot WhatsApp Anda
+        Beresin AI • Satu Asisten untuk Depan & Belakang Bisnis Anda
       </p>
     </div>
   );

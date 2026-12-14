@@ -2,8 +2,9 @@ import { redirect } from "next/navigation";
 import { getSession } from "@/lib/auth/session";
 import { getSupabaseAdmin } from "@/lib/supabase/admin";
 import { getJakartaDateString, getLastNDatesJakarta } from "@/lib/utils/date";
-import { FoodLog, UserProfile } from "@/types/sehatia";
-import DashboardClient from "./DashboardClient";
+import { getOrCreateBusiness } from "@/lib/b2b/store";
+import { BusinessTransaction } from "@/types/b2b";
+import B2BDashboardClient from "./B2BDashboardClient";
 
 export const dynamic = "force-dynamic";
 
@@ -13,34 +14,33 @@ export default async function DashboardPage() {
     redirect("/login");
   }
 
-  const supabaseAdmin = getSupabaseAdmin();
-  const { data: user } = await supabaseAdmin
-    .from("users")
-    .select("*")
-    .eq("id", session.userId)
-    .single();
-
-  if (!user) {
-    redirect("/login");
-  }
+  const ownerKey = session.phoneNumber || session.userId;
+  const { business, persisted } = await getOrCreateBusiness(ownerKey);
 
   const last7Dates = getLastNDatesJakarta(7);
   const startDate = last7Dates[0];
   const todayDate = getJakartaDateString();
 
-  const { data: logs } = await supabaseAdmin
-    .from("food_logs")
-    .select("*")
-    .eq("user_id", session.userId)
-    .gte("log_date", startDate)
-    .order("created_at", { ascending: false });
+  let initialTransactions: BusinessTransaction[] = [];
+  if (persisted) {
+    const supabaseAdmin = getSupabaseAdmin();
+    const { data } = await supabaseAdmin
+      .from("transactions")
+      .select("*")
+      .eq("business_id", business.id)
+      .gte("tx_date", startDate)
+      .order("created_at", { ascending: false });
+
+    initialTransactions = (data || []) as BusinessTransaction[];
+  }
 
   return (
-    <DashboardClient
-      user={user as UserProfile}
-      initialLogs={(logs || []) as FoodLog[]}
+    <B2BDashboardClient
+      initialBusiness={business}
+      initialTransactions={initialTransactions}
       last7Dates={last7Dates}
       todayDate={todayDate}
+      persisted={persisted}
     />
   );
 }

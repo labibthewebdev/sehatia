@@ -1,9 +1,9 @@
 {
-  "name": "Sehatia — Pelacak Kalori & Nutrisi AI",
-  "short_name": "Sehatia",
-  "description": "Catat makanan lewat teks, foto, atau voice note dengan analisis kalori AI standar Indonesia.",
+  "name": "Beresin — Asisten Bisnis AI untuk UMKM",
+  "short_name": "Beresin",
+  "description": "Satu asisten AI untuk UMKM: balas chat & booking 24 jam, serta rekap foto nota belanja menjadi laporan untung-rugi otomatis.",
   "start_url": "/dashboard",
   "display": "standalone",
   "background_color": "#F5F5F7",
-  "theme_color": "#059669"
+  "theme_color": "#1D1D1F"
 }

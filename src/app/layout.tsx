@@ -2,14 +2,14 @@ import type { Metadata } from "next";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "Sehatia — Pelacak Kalori & Nutrisi Cerdas",
+  title: "Beresin — Asisten Bisnis AI untuk UMKM (CS 24 Jam & Rekap Nota)",
   description:
-    "Kirim teks, foto makanan, atau voice note — AI Sehatia langsung menghitung kalori, protein, karbohidrat, dan lemak dengan standar masakan Indonesia.",
+    "Satu asisten AI untuk urus depan & belakang usahamu: balas chat & booking pelanggan 24 jam, lalu foto nota belanja langsung jadi laporan untung-rugi.",
   manifest: "/manifest.json",
   appleWebApp: {
     capable: true,
     statusBarStyle: "default",
-    title: "Sehatia",
+    title: "Beresin",
   },
 };
 
